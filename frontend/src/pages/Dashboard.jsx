@@ -1,58 +1,48 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import OutputCard from "../components/OutputCard";
 import API from "../services/api";
 
 function Dashboard() {
 
-    const [result, setResult] = useState(null);
+  const [result, setResult] = useState(null);
 
-    const generatePath = async () => {
-
-        try {
-
-            const response = await API.get("/generate");
-
-            console.log(response.data);
-
-            setResult(response.data);
-
-        }
-
-        catch (error) {
-
-            console.log(error);
-
-            alert("Backend Connection Failed");
-
-        }
-
+  const generatePath = async () => {
+    try {
+      const response = await API.get("/generate");
+      console.log(response.data);
+      setResult(response.data);
+    } catch (error) {
+      console.log(error);
+      alert("Backend Connection Failed");
     }
+  };
 
-    return (
+  return (
+    <>
+      <Navbar />
 
-        <>
+      <div style={{ padding: "40px" }}>
+        <h2>Welcome 👋</h2>
 
-            <Navbar />
+        {/* Learning Path Button */}
+        <button onClick={generatePath}>
+          Generate Learning Path
+        </button>
 
-            <div style={{ padding: "40px" }}>
+        {/* Study Planner Button */}
+        <Link to="/study-planner">
+          <button style={{ marginLeft: "15px" }}>
+            AI Study Planner
+          </button>
+        </Link>
 
-                <h2>Welcome 👋</h2>
-
-                <button onClick={generatePath}>
-
-                    Generate Learning Path
-
-                </button>
-
-                <OutputCard data={result} />
-
-            </div>
-
-        </>
-
-    )
-
+        {/* Output */}
+        <OutputCard data={result} />
+      </div>
+    </>
+  );
 }
 
 export default Dashboard;
