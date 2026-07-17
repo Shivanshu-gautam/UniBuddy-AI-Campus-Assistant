@@ -4,14 +4,15 @@ __pycache__/
 *.pyc
 
 # Environment
-backend/.env
+.env
+*.env
 
-# React
-frontend/node_modules/
+# Node
+node_modules/
 
 # VS Code
 .vscode/
 
 # OS
-Thumbs.db
 .DS_Store
+Thumbs.db
